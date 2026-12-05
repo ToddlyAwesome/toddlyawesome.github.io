@@ -8,6 +8,8 @@ window.BEATS = [
   { id:'call', title:'Call', full:'2:04', file:'audio/beats/call.mp3' },
   { id:'whatever-breakdown', title:'Whatever Breakdown', full:'2:42', file:'audio/beats/whatever-breakdown.mp3' },
   { id:'lush-cadence', title:'Lush Cadence', full:'1:55', file:'audio/beats/lush-cadence.mp3' },
+  { id:'orange', title:'Orange', full:'3:17', file:'audio/beats/orange.mp3' },
+  { id:'purple-scale', title:'Purple Scale', full:'1:52', file:'audio/beats/purple-scale.mp3' },
   { id:'royal-flush', title:'Royal Flush', full:'1:26', file:'audio/beats/royal-flush.mp3' },
   { id:'key', title:'Key', full:'2:07', file:'audio/beats/key.mp3' },
   { id:'alien', title:'Alien', full:'2:01', file:'audio/beats/alien.mp3' },
