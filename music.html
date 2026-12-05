@@ -295,6 +295,29 @@
     .nav-links a:hover { color: #fff !important; }
   }
 
+
+  /* BEAT LIBRARY PREVIEW */
+  .lib-section { background: var(--music-dark); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 5rem 4rem; color: #fff; }
+  .lib-sub { color: rgba(255,255,255,0.62); max-width: 560px; margin: -1.5rem 0 3rem; }
+  .lib-list { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1200px; }
+  .lib-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border: 0; border-bottom: 1px solid rgba(255,255,255,0.06); background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; position: relative; transition: background 0.25s; }
+  .lib-row:hover { background: rgba(214,51,132,0.08); }
+  .lib-row:focus-visible, .lib-cta:focus-visible { outline: 3px solid var(--music-bright); outline-offset: 2px; }
+  .lib-play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--music-bright); display: grid; place-items: center; color: var(--music-bright); transition: background 0.2s, color 0.2s; }
+  .lib-play svg { width: 16px; height: 16px; fill: currentColor; }
+  .lib-row.on .lib-play { background: var(--music-bright); color: var(--music-dark); }
+  .lib-name { flex: 1; font-size: 0.95rem; font-weight: 500; }
+  .lib-len { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.4); }
+  .lib-bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--music-bright); }
+  .lib-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2.5rem; }
+  .lib-cta { display: inline-block; padding: 1.1rem 2.4rem; background: var(--music-bright); color: var(--music-dark); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; text-decoration: none; transition: background 0.25s, transform 0.25s; }
+  .lib-cta:hover { background: #fff; transform: translateY(-2px); }
+  .lib-note { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.4); }
+  @media (max-width: 768px) {
+    .lib-section { padding: 3.5rem 1.5rem; }
+    .lib-list { grid-template-columns: 1fr; }
+    .lib-cta { display: block; width: 100%; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -485,6 +508,26 @@
 </div>
 
 <!-- PROJECT NAV -->
+<!-- CHAPTER 03 -->
+<div class="chapter-divider reveal">
+  <div>
+    <p class="chapter-label">Chapter 03</p>
+    <h2 class="chapter-heading">The Library</h2>
+  </div>
+  <span class="chapter-num">03</span>
+</div>
+
+<div class="lib-section" id="library" hidden>
+  <p class="tracklist-header">Unreleased / Beats</p>
+  <h2 class="tracklist-title">Here's my personal unreleased library.</h2>
+  <p class="lib-sub">Alternative, dream pop, trap soul, and R&amp;B. I'm always adding new beats, so check back often.</p>
+  <div class="lib-list" id="libList"></div>
+  <div class="lib-cta-row">
+    <a class="lib-cta" id="libCta" href="beats.html">Hear the full library</a>
+    <span class="lib-note">Previews are for listening only.</span>
+  </div>
+</div>
+
 <div class="project-nav">
   <a href="geeklife.html" class="project-nav-item">
     <span class="project-nav-dir">← Previous</span>
@@ -539,6 +582,60 @@
     });
   }
 
+</script>
+<script src="tracks.js"></script>
+<script>
+  // Library preview: shows the first few beats from tracks.js and links to the full page
+  (function () {
+    var COUNT = 4;
+    var all = window.BEATS || [], list = all.slice(0, COUNT), sec = document.getElementById('library');
+    if (!sec || !list.length) return;
+    sec.hidden = false;
+    document.getElementById('libCta').textContent = 'Hear the full library (' + all.length + ' beats)';
+    var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+    var box = document.getElementById('libList'), audio = new Audio(), cur = -1, rows = [];
+    audio.preload = 'none';
+    list.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lib-row';
+      b.innerHTML = '<span class="lib-play">' + PLAY + '</span><span class="lib-name"></span><span class="lib-len"></span><span class="lib-bar" aria-hidden="true"></span>';
+      b.querySelector('.lib-name').textContent = t.title;
+      b.querySelector('.lib-len').textContent = t.full ? 'Full ' + t.full : '';
+      b.setAttribute('aria-label', 'Play ' + t.title + ' preview');
+      b.addEventListener('click', function () { toggle(i); });
+      b.addEventListener('mouseenter', function () { cursor.classList.add('hovering'); ring.classList.add('hovering'); });
+      b.addEventListener('mouseleave', function () { cursor.classList.remove('hovering'); ring.classList.remove('hovering'); });
+      box.appendChild(b); rows.push(b);
+    });
+    var cta = document.getElementById('libCta');
+    cta.addEventListener('mouseenter', function () { cursor.classList.add('hovering'); ring.classList.add('hovering'); });
+    cta.addEventListener('mouseleave', function () { cursor.classList.remove('hovering'); ring.classList.remove('hovering'); });
+    function ui() {
+      rows.forEach(function (r, i) {
+        var on = i === cur, playing = on && !audio.paused;
+        r.classList.toggle('on', on);
+        r.querySelector('.lib-play').innerHTML = playing ? PAUSE : PLAY;
+        r.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + list[i].title + ' preview');
+        if (!on) r.querySelector('.lib-bar').style.width = '0';
+      });
+    }
+    function toggle(i) {
+      if (i !== cur) { cur = i; audio.src = list[i].file; }
+      if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+    }
+    audio.addEventListener('play', ui);
+    audio.addEventListener('pause', ui);
+    audio.addEventListener('timeupdate', function () {
+      if (cur < 0 || !audio.duration) return;
+      rows[cur].querySelector('.lib-bar').style.width = (audio.currentTime / audio.duration * 100) + '%';
+    });
+    audio.addEventListener('ended', function () { if (cur < list.length - 1) { toggle(cur + 1); } else { ui(); } });
+    audio.addEventListener('error', function () {
+      if (cur >= 0) rows[cur].querySelector('.lib-len').textContent = 'Unavailable';
+      audio.pause(); ui();
+    });
+  })();
 </script>
 </body>
 </html>
