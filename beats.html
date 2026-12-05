@@ -245,6 +245,7 @@
   nav{background:rgba(20,17,21,.88);backdrop-filter:blur(10px)}
   :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   .bh{max-width:1100px;margin:0 auto;padding:9rem 3rem 3rem}
+  .b-logo{display:block;width:clamp(150px,22vw,260px);aspect-ratio:1150.71/477.41;fill:#f4f1f5;margin:0 0 1.75rem -.4rem}
   .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b07a52}
   .bh h1{font-size:clamp(3.4rem,12vw,8.5rem);line-height:.92;font-weight:700;letter-spacing:-.045em;margin:1rem 0 1.5rem}
   .bh h1 em{font-style:normal;color:var(--accent)}
@@ -335,7 +336,7 @@
 </nav>
 
 <header class="bh" id="hero">
-  <p class="eyebrow">Beats / Previews</p>
+  <svg class="b-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150.71 477.41"> <g> <g> <path d="M260.06,148.36l-112.42,36.91L0,137.51,569.81,46.56l-229.42,75.51-92.88,355.34,12.54-329.05Z"/> <path d="M319.4,364.27l42.22-195.4,102.04-29.19,51.62,37.87-33.29,201.68-108.56,39.08-54.04-54.04ZM376.33,332.19l12.06,33.77,48.01-24.37,27.74-131.47-12.54-23.64-41.98,18.09-33.29,127.62Z"/> <path d="M690.43,385.5l-66.1,50.66,14.96-83.95-98.43,67.79-34.01-59.35,36.43-156.32,83.23-69.24,45.59,72.61,31.36-140.88L781.37,0l-90.95,385.5ZM643.14,332.43l15.44-78.64-51.87-55.73-48.25,156.32,84.67-21.95Z"/> <path d="M913.57,385.5l-66.1,50.66,14.96-83.95-98.43,67.79-34.01-59.35,36.43-156.32,83.23-69.24,45.59,72.61,31.36-140.88L1004.52,0l-90.95,385.5ZM866.29,332.43l15.44-78.64-51.87-55.73-48.25,156.32,84.67-21.95Z"/> <path d="M944.69,364.27l52.35-266.09,102.04-29.19,51.62,37.88-43.42,272.36-108.56,39.08-54.04-54.04ZM1004.04,322.54l12.06,33.77,48.01-24.37,30.64-178.03-1.21-67.79-53.31,62.24-36.19,174.17Z"/> </g> </g> </svg><p class="eyebrow">Beats / Previews</p>
   <h1>Press <em>play.</em></h1>
   <p class="lead">Here's my personal unreleased library. My sound ranges from alternative and dream pop to trap soul, with a mix of R&amp;B. I'm always adding new beats here, so <b>check back often.</b></p>
   <p class="note">Previews are for listening only. Please don't download, repost, or use them in videos without a license.</p>
@@ -438,7 +439,7 @@ function ui(){
 }
 function load(i){cur=i;const t=TRACKS[i];rows.forEach(r=>r.classList.remove('bad'));audio.src=t.file;
   $('#nowTitle').textContent=t.title;$('#player').classList.add('show');$('#seek').value=0;$('#cur').textContent='0:00';$('#dur').textContent='0:00';
-  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Kevin Todd'});}}
+  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Todd0'});}}
 function toggle(i){if(i!==cur)load(i);if(audio.paused)audio.play().catch(()=>{});else audio.pause();}
 function step(d){const n=cur+d;if(n>=0&&n<TRACKS.length){load(n);audio.play().catch(()=>{});}}
 audio.addEventListener('play',ui);audio.addEventListener('pause',ui);
